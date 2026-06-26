@@ -1,0 +1,45 @@
+{
+  "name": "cc-discord-presence",
+  "version": "0.1.0",
+  "description": "Discord Rich Presence for Claude Code terminal sessions (multi-session aware)",
+  "type": "module",
+  "license": "MIT",
+  "author": "Luke Renton <luker@idx.co.za>",
+  "keywords": [
+    "discord",
+    "discord-rpc",
+    "rich-presence",
+    "claude-code",
+    "claude",
+    "cli",
+    "terminal"
+  ],
+  "bin": {
+    "ccdp": "dist/cli.js"
+  },
+  "files": [
+    "dist"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "dev": "tsx src/cli.ts",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@xhayper/discord-rpc": "^1.3.0",
+    "env-paths": "^3.0.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsup": "^8.3.5",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}

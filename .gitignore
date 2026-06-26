@@ -1,0 +1,8 @@
+node_modules/
+dist/
+*.log
+*.tsbuildinfo
+.DS_Store
+
+# Local config / runtime state (these live in %APPDATA%, but ignore if a dev drops one here)
+config.local.json
