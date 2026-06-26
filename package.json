@@ -1,6 +1,6 @@
 {
   "name": "cc-discord-presence",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Discord Rich Presence for Claude Code terminal sessions (multi-session aware)",
   "type": "module",
   "license": "MIT",

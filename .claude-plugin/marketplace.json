@@ -9,7 +9,7 @@
       "name": "clauding",
       "source": "./",
       "description": "Discord Rich Presence for Claude Code — multi-session aware, rotating spinner-word verbs. Zero config, no Discord app setup.",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "author": {
         "name": "Luke Renton"
       }

@@ -1,4 +1,6 @@
 #!/usr/bin/env node
+import { createRequire as __ccdpCreateRequire } from 'node:module';
+const require = __ccdpCreateRequire(import.meta.url);
 
 // src/hooks/reporter.ts
 import { request } from "http";
