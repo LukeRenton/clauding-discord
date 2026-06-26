@@ -14,6 +14,14 @@
     "cli",
     "terminal"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/LukeRenton/clauding-discord.git"
+  },
+  "homepage": "https://github.com/LukeRenton/clauding-discord#readme",
+  "bugs": {
+    "url": "https://github.com/LukeRenton/clauding-discord/issues"
+  },
   "bin": {
     "ccdp": "dist/cli.js"
   },
