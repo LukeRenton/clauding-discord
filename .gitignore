@@ -1,8 +1,9 @@
 node_modules/
-dist/
 *.log
 *.tsbuildinfo
 .DS_Store
+
+# dist/ is intentionally committed: the Claude Code plugin ships the pre-built bundles.
 
 # Local config / runtime state (these live in %APPDATA%, but ignore if a dev drops one here)
 config.local.json

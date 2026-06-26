@@ -26,8 +26,16 @@ const DEFAULT_ICONS: Record<ActionKind, string> = {
   claude: "",
 };
 
+/**
+ * The shared "Clauding" Discord application id. A Client ID is NOT a secret (it ships in every
+ * presence payload), so baking it in lets anyone use the tool with zero Discord-portal setup —
+ * everyone shows "Playing Clauding" with the app's uploaded art. Override in config.json to use
+ * your own application instead.
+ */
+export const DEFAULT_CLIENT_ID = "1519995203946152007";
+
 export const DEFAULT_CONFIG: AppConfig = {
-  clientId: "",
+  clientId: DEFAULT_CLIENT_ID,
   port: 47800,
   privacy: "full",
   verbStyle: "spinner",
@@ -37,14 +45,17 @@ export const DEFAULT_CONFIG: AppConfig = {
   minUpdateIntervalMs: 15_000,
   timer: "session",
   autostart: true,
-  showImages: false,
+  // On by default: the shipped default app (Clauding) has a "claude" art asset uploaded, so users
+  // get the logo out of the box. If you point clientId at your own app, upload an asset keyed
+  // "claude" (or set assets.large) or set showImages=false.
+  showImages: true,
   assets: { large: "claude", icons: { ...DEFAULT_ICONS } },
 };
 
 const ButtonSchema = z.object({ label: z.string().min(1), url: z.string().url() });
 
 const ConfigSchema = z.object({
-  clientId: z.string().default(""),
+  clientId: z.string().default(DEFAULT_CLIENT_ID),
   port: z.number().int().min(1).max(65535).default(47800),
   token: z.string().min(1).optional(),
   privacy: z.enum(["full", "project", "generic"]).default("full"),
@@ -56,7 +67,7 @@ const ConfigSchema = z.object({
   minUpdateIntervalMs: z.number().int().min(4000).max(60_000).default(15_000),
   timer: z.enum(["session", "off"]).default("session"),
   autostart: z.boolean().default(true),
-  showImages: z.boolean().default(false),
+  showImages: z.boolean().default(true),
   assets: z
     .object({ large: z.string().default("claude"), icons: z.record(z.string()).default({}) })
     .default({ large: "claude", icons: {} }),

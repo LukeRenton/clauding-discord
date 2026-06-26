@@ -7,6 +7,24 @@ rotating Claude Code "spinner word" as the verb (e.g. **"Finagling presence.ts"*
 Designed for multi-terminal workflows like [claude-squad](https://github.com/smtg-ai/claude-squad):
 the session you're interacting with (most-recently-active) drives the presence.
 
+## Install (recommended)
+
+It's a Claude Code plugin — **no Discord account/app setup, no npm, no config.** In Claude Code:
+
+```
+/plugin marketplace add LukeRenton/clauding-discord
+/plugin install clauding@clauding-discord
+```
+
+That's it. The plugin registers the hooks, the daemon auto-starts on your next session, and your
+Discord profile shows **"Playing Clauding"** with the focused session's activity. Requires the
+Discord **desktop app** running (not the Microsoft Store build) with **Settings → Activity Privacy →
+"Display current activity as a status message"** ON. Verify any time with `ccdp test` / `ccdp status`
+(the CLI ships in the plugin under `dist/`).
+
+> Uses a shared public Discord application ID, so everyone shows "Playing Clauding". A Client ID is
+> not a secret. To brand it as your own app instead, see *Manual / dev install* below.
+
 ## How it works
 
 Discord only exposes **one** presence slot per app, so this is a single **daemon** that holds the
@@ -23,18 +41,20 @@ Claude Code sessions ──(hooks: command reporter)──► HTTP ──► ccd
 - The daemon tracks all sessions, picks the most-recently-active as the focus, composes one
   presence (focused details + `N terminals` aggregate), and throttles updates to Discord's limit.
 
-## Setup
+## Manual / dev install
 
-1. **Create a Discord application** at <https://discord.com/developers/applications>.
+For hacking on it, or to run it under **your own** Discord application instead of the shared one:
+
+1. **(Optional) Create your own Discord application** at <https://discord.com/developers/applications>.
    Whatever you name it is what renders after "Playing". Copy its **Application ID**.
    - Note: Discord blocks some brand words in app names (e.g. "Claude" → error `50277`); pick a name
-     that passes, such as `Clauding`.
+     that passes, such as `Clauding`. Skip this step to use the shared default app.
 2. **Install & configure:**
    ```sh
    npm install && npm run build
    npm link            # puts `ccdp` on your PATH (or call: node dist/cli.js <cmd>)
 
-   ccdp config set clientId <YOUR_APPLICATION_ID>
+   ccdp config set clientId <YOUR_APPLICATION_ID>   # only if using your own app
    ccdp install        # writes the global Claude Code hooks
    ```
 3. Make sure Discord (desktop app, **not** the Microsoft Store build) is running with

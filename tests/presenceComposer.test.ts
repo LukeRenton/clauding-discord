@@ -87,7 +87,7 @@ describe("composePresence", () => {
     expect(a?.largeImageText).toBe("proj • feature/x");
   });
 
-  it("omits all image fields when showImages is false (default)", () => {
+  it("omits all image fields when showImages is false", () => {
     const a = composePresence({ focused: session(), liveCount: 1, activeCount: 1, config: cfg({ showImages: false }) });
     expect(a?.details).toBe("Finagling app.ts");
     expect(a?.largeImageKey).toBeUndefined();

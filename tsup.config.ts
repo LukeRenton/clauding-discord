@@ -8,7 +8,8 @@ export default defineConfig({
   platform: "node",
   outDir: "dist",
   clean: true,
-  sourcemap: true,
+  // No sourcemaps: dist/*.js are committed so the Claude Code plugin can ship pre-built. Keep them lean.
+  sourcemap: false,
   // Single-file bundle so the published `ccdp` bin has no runtime dep on node_modules layout.
   bundle: true,
   splitting: false,
